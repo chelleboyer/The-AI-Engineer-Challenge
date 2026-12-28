@@ -1,0 +1,449 @@
+/* ---------------------------------------------------------------- layout
+ * Three rows filling the viewport: header, scrolling conversation, composer.
+ * `dvh` keeps the composer above mobile browser toolbars.
+ */
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.headerInner,
+.column,
+.composer,
+.hint {
+  width: 100%;
+  max-width: var(--column);
+  margin-inline: auto;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The small indigo dot that marks Coach, in the header and on replies. */
+.dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.newChat {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.newChat:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: #d3d3e0;
+}
+
+.newChat:disabled {
+  color: var(--ink-soft);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.main {
+  overflow-y: auto;
+  /* Stop the page behind from scrolling when the thread hits its end. */
+  overscroll-behavior: contain;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 2rem 1.25rem 1.5rem;
+}
+
+/* ---------------------------------------------------------------- welcome */
+.welcome {
+  margin-block: auto; /* vertically centred while the chat is empty */
+  padding-block: 1rem;
+}
+
+.welcomeTitle {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.welcomeText {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.starters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.starter {
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.starter:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.starter:active {
+  transform: scale(0.99);
+}
+
+/* ---------------------------------------------------------------- thread
+ * No bubbles: each turn is a labelled block, separated by a hairline.
+ */
+.thread {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  padding-block: 1.4rem;
+  animation: rise 0.25s ease-out;
+}
+
+.message + .message {
+  border-top: 1px solid var(--border);
+}
+
+.message:first-child {
+  padding-top: 0;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.3rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.userText {
+  margin: 0;
+  /* Keep the line breaks the user typed, and wrap very long words/URLs. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Rendered Markdown from the coach. */
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre {
+  margin-block: 0.75rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4rem;
+}
+
+.prose li + li {
+  margin-top: 0.3rem;
+}
+
+.prose li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.prose a {
+  color: var(--accent-strong);
+  text-underline-offset: 2px;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent-soft);
+  color: var(--ink-soft);
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.9em;
+}
+
+.prose pre {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  overflow-x: auto; /* long code scrolls inside its box, not the page */
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin-block: 1rem;
+}
+
+/* Three pulsing dots while a reply is on its way. */
+.thinking {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  height: 1.6rem;
+}
+
+.thinking span[aria-hidden] {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.thinking span[aria-hidden]:nth-of-type(3) {
+  animation-delay: 0.15s;
+}
+
+.thinking span[aria-hidden]:nth-of-type(4) {
+  animation-delay: 0.3s;
+}
+
+/* ---------------------------------------------------------------- error */
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #f2c9c5;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+}
+
+.errorText {
+  flex: 1 1 16rem;
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.925rem;
+}
+
+.retry {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--danger);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.retry:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------- composer */
+.footer {
+  padding: 0 1.25rem 0.9rem;
+  background: var(--bg);
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.45rem 0.45rem 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(31, 35, 51, 0.04),
+    0 6px 20px rgba(31, 35, 51, 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* The whole box shows focus, so the textarea itself needs no outline. */
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.5;
+  resize: none; /* height is managed in chat.tsx so it grows with content */
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--ink-soft);
+}
+
+.send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.send:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.send:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.send:disabled {
+  background: var(--border);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.hint {
+  margin-block: 0.55rem 0;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- utilities */
+
+/* Visible to screen readers only. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Respect the "reduce motion" system setting. */
+@media (prefers-reduced-motion: reduce) {
+  .message,
+  .thinking span[aria-hidden] {
+    animation: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .column {
+    padding-top: 1.25rem;
+  }
+
+  .hint {
+    display: none; /* no hardware Enter key on phones; save the space */
+  }
+}
