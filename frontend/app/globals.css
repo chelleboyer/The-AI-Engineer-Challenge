@@ -1,0 +1,55 @@
+/*
+ * Design tokens for the "Clean Minimal" look: white page, dark ink text,
+ * one indigo accent. Every colour used in the app is defined here so the
+ * contrast pairings stay easy to audit (ink on white, white on indigo).
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #f6f6f9; /* quiet fills: chips, input background on hover */
+  --border: #e4e4ec;
+  --ink: #1f2333; /* primary text */
+  --ink-soft: #5c6175; /* secondary text, still AA on white */
+  --accent: #5b5bd6;
+  --accent-strong: #4a4ac4; /* hover / pressed */
+  --accent-soft: #eeeefc; /* tinted backgrounds */
+  --danger: #b3261e;
+  --danger-soft: #fdf1f0;
+
+  --column: 44rem; /* max width of the conversation */
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* One consistent, visible keyboard focus ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
